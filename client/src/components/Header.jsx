@@ -3,6 +3,7 @@ import Menu from "./Menu.jsx";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { useEffect } from 'react';
+import { motion } from "motion/react"
 
 const Header = () => {
   const [isOpen,setIsOpen] = useState(false);
@@ -31,8 +32,8 @@ const Header = () => {
           <Menu isOpen={true} setIsOpen={setIsOpen}/>
         </div>
         <div className="px-4 hidden md:flex">
-          <a href="login"><button className="px-6 py-2 rounded-xl bg-teal-600 text-white">Login</button></a>
-          <a href="signup"><button className="px-4 py-2 hidden lg:block border-1 rounded-xl mx-4 dark:text-white">Sign Up</button></a>
+          <a href="login"><motion.button whileHover={{scale: 1.05}} whileTap={{scale: 0.95}} className="px-6 py-2 rounded-xl bg-teal-600 text-white">Login</motion.button></a>
+          <a href="signup"><motion.button whileHover={{scale: 1.05}} whileTap={{scale: 0.95}} className="px-4 py-2 hidden lg:block border-1 rounded-xl mx-4 dark:text-white">Sign Up</motion.button></a>
         </div>
       </nav>
     </>
