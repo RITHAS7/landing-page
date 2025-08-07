@@ -1,12 +1,19 @@
 import { useState } from "react"
 import Menu from "./Menu.jsx";
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import { useEffect } from 'react';
 
 const Header = () => {
   const [isOpen,setIsOpen] = useState(false);
 
+  useEffect(()=> {
+      AOS.init();
+    },[])
+
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 max-w-screen h-20 items-center bg-[#e2ecf8]/90 dark:bg-gray-900/50 flex flex-row justify-between">
+      <nav data-aos='fade-down' data-aos-once='true' className="fixed top-0 w-full z-50 max-w-screen h-20 items-center bg-[#e2ecf8]/90 dark:bg-gray-900/50 flex flex-row justify-between">
         <div className="px-6 font-extrabold dark:text-white">Logo</div>
         <div className="md:hidden">
           <button className="px-6 block md:hidden" onClick={()=>setIsOpen(!isOpen)}>

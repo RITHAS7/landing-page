@@ -1,7 +1,14 @@
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import { useEffect } from 'react';
 
 const Plans = () => {
+    useEffect(()=> {
+        AOS.init();
+      },[])
+
   return (
-    <section id="pricing" className="scroll-mt-20 flex flex-col justify-center items-center">
+    <section data-aos='fade-up' data-aos-once='true' id="pricing" className="scroll-mt-20 flex flex-col justify-center items-center">
         <h2 className="font-semibold text-4xl mt-10 mb-10 dark:text-white">CHOOSE PLAN:</h2>
         <div className="flex flex-col md:flex-row gap-6">
             <button className="drop-shadow-2xl h-60 w-[80vw] md:w-[40vw] bg-white rounded-2xl flex flex-col justify-around items-start px-10">

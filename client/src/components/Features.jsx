@@ -1,8 +1,14 @@
-
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import { useEffect } from 'react';
 
 const Features = () => {
+    useEffect(()=> {
+        AOS.init();
+      },[])
+
   return (
-    <section id="features" className="scroll-mt-20 min-h-1/2 bg-white drop-shadow-2xl m-10 py-10 flex flex-col justify-center rounded-2xl">
+    <section data-aos='fade-up' data-aos-once='true' id="features" className="scroll-mt-20 min-h-1/2 bg-white drop-shadow-2xl m-10 py-10 flex flex-col justify-center rounded-2xl">
         <div>
             <h2 className="mb-10 text-center text-5xl">Experience that grows with your scale.</h2>
         </div>
