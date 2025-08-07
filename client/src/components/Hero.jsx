@@ -1,5 +1,11 @@
 
 const Hero = () => {
+  const handleClick = (e) => {
+    e.preventDefault();
+    const pricing = document.getElementById('pricing');
+    pricing.scrollIntoView({behavior:"smooth"})
+  }
+
   return (
     <>
       <section id="products" className="scroll-mt-20 min-h-screen md:min-h-fit md:mb-20 bg-[#e2ecf8] dark:bg-gray-900 dark:text-white flex flex-col md:flex-row md:pt-40 justify-center items-start pt-20 text-left px-4">
@@ -12,7 +18,7 @@ const Hero = () => {
           </div>
           <form className="py-4 self-start">
             <input className='bg-white dark:text-black px-4 w-80 py-2 rounded-xl text-sm' placeholder="Your businees email" />
-            <button type="submit" className="bg-teal-800 text-white px-6 py-1.5 rounded-xl absolute left-70">Get Started</button>
+            <button type="submit" onClick={e => handleClick(e)} className="bg-teal-800 text-white px-6 py-1.5 rounded-xl absolute left-70">Get Started</button>
           </form>
         </div>
         <div className="h-65 md:h-full overflow-hidden flex-1 w-auto object-contain">
